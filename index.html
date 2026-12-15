@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PMMS QuizGuard — Academic Assessment Integrity Portal</title>
+  <title>PMMS Assessment Guard — Academic Assessment Integrity Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -31,10 +31,10 @@
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-extrabold text-lg tracking-tight shadow-sm">
-          QG
+          AG
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-bold leading-tight tracking-tight">PMMS QuizGuard</h1>
+          <h1 class="text-base sm:text-lg font-bold leading-tight tracking-tight">PMMS Assessment Guard</h1>
           <p class="text-[11px] text-slate-400 leading-none">Academic Assessment Integrity Portal</p>
         </div>
       </div>
@@ -59,12 +59,12 @@
               Faculty Setup
             </span>
             <span class="text-[11px] font-semibold tracking-wide text-slate-300 bg-white/10 px-2.5 py-0.5 rounded-full">
-              copyright WARRADAZA
+              &copy; WARRADAZA
             </span>
           </div>
           <h2 class="text-xl sm:text-2xl font-bold">Generate Proctored Quiz Link</h2>
           <p class="text-sm text-slate-300 mt-1">
-            Create an ultra-compact student quiz link with live camera snapshots every 10 minutes and 3-strike tab-switch enforcement.
+            Create an ultra-compact student quiz link with optional live camera snapshots every 10 minutes and strike tab-switch enforcement.
           </p>
         </div>
 
@@ -129,6 +129,23 @@
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
               />
             </div>
+          </div>
+
+          <!-- Camera Monitoring Option -->
+          <div>
+            <label for="cameraModeSelect" class="block text-sm font-semibold text-slate-700 mb-1">
+              Camera Monitoring Option
+            </label>
+            <select
+              id="cameraModeSelect"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+            >
+              <option value="1" selected>Required — Live Webcam + 10-Minute Snapshots</option>
+              <option value="0">Not Required — Tab/Focus Monitoring &amp; Receipt Only (No Camera)</option>
+            </select>
+            <p class="text-xs text-slate-500 mt-1">
+              Choose whether students must enable their camera or take this quiz/exam without camera monitoring.
+            </p>
           </div>
 
           <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-xs text-blue-900 space-y-1.5">
@@ -201,8 +218,8 @@
 
         <!-- Faculty Quiz Card Watermark Bar -->
         <div class="px-6 py-3 bg-slate-100 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
-          <span>PMMS QuizGuard &bull; Academic Assessment Integrity Portal</span>
-          <span class="font-semibold text-slate-700">copyright WARRADAZA</span>
+          <span>PMMS Assessment Guard &bull; Academic Assessment Integrity Portal</span>
+          <span class="font-semibold text-slate-700">&copy; WARRADAZA</span>
         </div>
       </div>
     </section>
@@ -256,10 +273,10 @@
               <li class="flex items-start gap-2">
                 <span class="text-blue-600 font-bold">2.</span>
                 <span>
-                  <strong>Submit Your Receipt to Google Classroom:</strong> After finishing your quiz, download or screenshot your <strong>Proctoring Verification Receipt</strong> and submit it to <strong>Google Classroom</strong>. <strong>No submission of the receipt means no counting of scores and is considered failed.</strong>
+                  <strong>Submit Your Receipt to Google Classroom:</strong> After submitting your Google Form, click <strong>I Submitted Form</strong> to bring up the centered <strong>I Have Submitted &rarr; Finish</strong> button, generate your <strong>Proctoring Verification Receipt</strong>, and submit it to <strong>Google Classroom</strong>. <strong>No submission of the receipt means no counting of scores and is considered failed.</strong>
                 </span>
               </li>
-              <li class="flex items-start gap-2">
+              <li id="gateCameraRuleItem" class="flex items-start gap-2">
                 <span class="text-blue-600 font-bold">3.</span>
                 <span>
                   <strong>Live Camera &amp; 10-Minute Snapshots:</strong> Keep your camera active throughout the quiz. Automatic timestamped snapshots are captured at <strong>Start</strong>, every <strong>10 minutes</strong>, and at <strong>Completion</strong>.
@@ -296,27 +313,27 @@
             </div>
           </div>
 
-          <!-- Pre-Start Cookie & @pmms.edu.ph Login Helper + Test Form Before Timer -->
+          <!-- Pre-Start Cookie & @pmms.edu.ph Login Helper + Dummy Test Form Before Timer -->
           <div class="bg-indigo-50/80 border border-indigo-200 rounded-xl p-4 space-y-3 text-xs text-slate-800">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p class="font-bold text-indigo-950 uppercase tracking-wider text-[11px]">
-                  Step A — Pre-Start @pmms.edu.ph Login, Cookie Check &amp; Form Test (Zero Strikes / Timer Paused)
+                  Step A — Pre-Start @pmms.edu.ph Login, Cookie Check &amp; Dummy Test (Zero Strikes / Timer Paused)
                 </p>
                 <p class="text-slate-600 mt-0.5">
-                  Fix Google sign-in or essential cookie blocks <em>before</em> the timer or camera snapshots begin.
+                  Verify browser cookies and your <strong>@pmms.edu.ph</strong> session using a sample dummy form—real quiz questions stay hidden until you start.
                 </p>
               </div>
               <span id="formCheckStatusBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
-                Form Not Tested Yet
+                Dummy Test Not Run
               </span>
             </div>
 
             <div class="bg-white/90 border border-indigo-100 rounded-lg p-3 space-y-1.5 text-[11px] text-slate-700">
-              <p class="font-semibold text-indigo-950">If you see a "cookies" or sign-in prompt:</p>
+              <p class="font-semibold text-indigo-950">Before clicking Start Proctored Quiz:</p>
               <ul class="list-disc pl-4 space-y-1">
                 <li><strong>Open in Full Safari or Chrome:</strong> If opened from Messenger or another chat app, tap the browser/compass menu to open in full <strong>Safari</strong> or <strong>Google Chrome</strong>.</li>
-                <li><strong>Sign Into @pmms.edu.ph First:</strong> Use the button below to open Google in a separate tab, sign into your <strong>@pmms.edu.ph</strong> account, and finish any verification code before returning here.</li>
+                <li><strong>Sign Into @pmms.edu.ph First:</strong> Open Google in a separate tab, sign into your <strong>@pmms.edu.ph</strong> account, and complete any verification code first.</li>
                 <li><strong>Allow Essential Cookies:</strong> Tap <strong>Allow cookies</strong> / <strong>Payagan ang cookies</strong> if prompted, or on iPhone Safari go to <strong>Settings &rarr; Safari</strong> (or <strong>Settings &rarr; Apps &rarr; Safari</strong>) and allow cross-site tracking/cookies if blocked.</li>
               </ul>
             </div>
@@ -335,33 +352,33 @@
                 id="testFormBeforeStartBtn"
                 class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition cursor-pointer"
               >
-                2. Test Form Load Before Timer
+                2. Open Dummy Test Form (No Real Questions)
               </button>
               <button
                 type="button"
                 id="hidePretestBtn"
                 class="hidden px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold rounded-lg transition cursor-pointer"
               >
-                Hide Test Frame
+                Hide Dummy Test
               </button>
             </div>
 
-            <!-- Pre-Start Preview Frame (No Timer, No Camera Snapshots, No Strikes) -->
+            <!-- Dummy Test Frame (No Real Quiz Questions, No Timer, No Camera Snapshots, No Strikes) -->
             <div id="pretestFrameContainer" class="hidden pt-2 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 text-white px-3 py-2 rounded-lg text-[11px]">
-                <span>Pre-Start Preview — Timer &amp; Tab Strikes Are OFF</span>
+                <span>Dummy Check Only — Real Quiz Hidden &bull; Timer &amp; Strikes OFF</span>
                 <button
                   type="button"
                   id="confirmFormReadyBtn"
                   class="px-3 py-1 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold rounded-md transition cursor-pointer"
                 >
-                  Confirm Form &amp; @pmms.edu.ph Loaded OK
+                  Confirm Browser &amp; @pmms.edu.ph Ready
                 </button>
               </div>
               <iframe
                 id="pretestFormFrame"
                 src="about:blank"
-                class="w-full h-80 bg-white rounded-xl border border-indigo-200"
+                class="w-full h-72 bg-white rounded-xl border border-indigo-200"
               ></iframe>
             </div>
           </div>
@@ -396,8 +413,8 @@
             </div>
           </div>
 
-          <!-- Camera Verification Box -->
-          <div class="space-y-2">
+          <!-- Camera Verification Box (Shown Only When Camera Monitoring Is Enabled) -->
+          <div id="gateCameraSection" class="space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-slate-700">Live Webcam Verification <span class="text-red-500">*</span></span>
               <span id="camStatusLabel" class="text-[11px] font-semibold text-amber-600">Camera Off</span>
@@ -417,6 +434,11 @@
               </div>
             </div>
             <p id="camErrorMsg" class="hidden text-xs text-red-600 font-medium"></p>
+          </div>
+
+          <!-- Camera Disabled Notice (Shown When Faculty Disables Camera Monitoring) -->
+          <div id="gateCameraDisabledNote" class="hidden bg-slate-100 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700">
+            <strong>Camera Monitoring Not Required:</strong> Your instructor set this assessment to run without live webcam monitoring. Tab-switch rules and the Google Classroom receipt requirement still apply.
           </div>
 
           <!-- Pre-Start Acknowledgment Checkbox -->
@@ -458,8 +480,8 @@
           </div>
 
           <div class="flex items-center gap-2 sm:gap-3">
-            <!-- Snapshot Counter -->
-            <div class="hidden md:flex items-center gap-1.5 bg-slate-100 px-2.5 py-1.5 rounded-lg text-xs text-slate-600 border border-slate-200">
+            <!-- Snapshot Counter (Hidden When Camera Disabled) -->
+            <div id="shotCounterPill" class="hidden md:flex items-center gap-1.5 bg-slate-100 px-2.5 py-1.5 rounded-lg text-xs text-slate-600 border border-slate-200">
               <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
               <span>Shots: <strong id="shotCountDisplay">1</strong></span>
             </div>
@@ -475,13 +497,13 @@
               <span id="timerDisplay">45:00</span>
             </div>
 
-            <!-- Finish Button -->
+            <!-- Trigger Centered Post-Submission Overlay Button -->
             <button
               type="button"
-              id="finishQuizBtn"
+              id="openSubmitOverlayBtn"
               class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition cursor-pointer"
             >
-              I Have Submitted &rarr; Finish
+              I Submitted Form &rarr; Finish
             </button>
           </div>
         </div>
@@ -497,19 +519,59 @@
         </div>
       </div>
 
-      <!-- Embedded Google Form Container -->
-      <div class="flex-1 relative bg-slate-100">
+      <!-- Embedded Google Form Container + Centered Blur Post-Submission Overlay -->
+      <div id="formStageWrapper" class="flex-1 relative bg-slate-100 overflow-hidden">
         <iframe
           id="googleFormFrame"
           src="about:blank"
-          class="w-full h-[calc(100vh-146px)] border-0"
+          class="w-full h-[calc(100vh-146px)] border-0 transition duration-200"
           allow="camera; microphone"
         >Loading Google Form...</iframe>
 
-        <!-- Floating Live Camera Monitor -->
+        <!-- Centered Blur Overlay Right After Form Submission ("Your response has been recorded") -->
+        <div
+          id="postSubmitBlurOverlay"
+          class="hidden absolute inset-0 z-30 bg-slate-950/65 backdrop-blur-md flex items-center justify-center p-4"
+        >
+          <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-2 border-emerald-500 text-center space-y-5">
+            <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto font-extrabold text-2xl">
+              &#10003;
+            </div>
+
+            <div class="space-y-1.5">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-0.5 rounded-full">
+                Post-Submission Check
+              </span>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                Your response has been recorded
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Now that you have submitted your Google Form, tap the large button below to finish proctoring and generate your <strong>Proctoring Verification Receipt</strong> for <strong>Google Classroom</strong>.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              id="centerFinishQuizBtn"
+              class="w-full py-4 px-6 bg-emerald-600 hover:bg-emerald-700 text-white text-base font-extrabold rounded-2xl shadow-lg ring-4 ring-emerald-200 transition cursor-pointer"
+            >
+              I HAVE SUBMITTED &rarr; FINISH
+            </button>
+
+            <button
+              type="button"
+              id="backToFormBtn"
+              class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline cursor-pointer"
+            >
+              Not submitted yet? Return to form
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating Live Camera Monitor (Shown Only When Camera Monitoring Is Enabled) -->
         <div
           id="floatingCamCard"
-          class="fixed bottom-4 right-4 z-30 w-36 sm:w-44 bg-slate-900 rounded-xl overflow-hidden shadow-lg border-2 border-emerald-500"
+          class="fixed bottom-4 right-4 z-40 w-36 sm:w-44 bg-slate-900 rounded-xl overflow-hidden shadow-lg border-2 border-emerald-500"
         >
           <div class="relative aspect-video bg-black">
             <video id="activeVideo" autoplay playsinline muted class="w-full h-full object-cover mirror-video"></video>
@@ -590,7 +652,7 @@
           </div>
 
           <!-- Timestamped Camera Snapshot Gallery -->
-          <div class="space-y-2.5">
+          <div id="snapshotSection" class="space-y-2.5">
             <div class="flex items-center justify-between">
               <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
                 Captured Webcam Checkpoints (10-Min Intervals)
@@ -653,7 +715,7 @@
 
   <!-- Institutional Footer -->
   <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-xs text-slate-500">
-    PMMS QuizGuard &bull; Academic Assessment Integrity Portal
+    PMMS Assessment Guard &bull; Academic Assessment Integrity Portal
   </footer>
 
   <script>
@@ -718,9 +780,47 @@
         return `https://docs.google.com/forms/d/e/${cleanId}/viewform?embedded=true`;
       }
 
+      function buildDummyTestFormHtml() {
+        return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 16px; background: #f8fafc; color: #0f172a; }
+    .card { max-width: 560px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; background: #e0e7ff; color: #3730a3; padding: 3px 8px; border-radius: 999px; margin-bottom: 8px; }
+    h3 { margin: 0 0 6px; font-size: 16px; }
+    p { margin: 0 0 12px; font-size: 12px; color: #475569; line-height: 1.45; }
+    .sample-box { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; background: #f8fafc; font-size: 12px; }
+    label { display: block; margin-top: 6px; font-size: 12px; color: #1e293b; }
+    input[type="text"] { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12px; }
+    button { background: #2563eb; color: #fff; border: 0; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    #dummyMsg { margin-top: 10px; font-size: 12px; font-weight: 600; color: #047857; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">DUMMY TEST FORM — NO REAL EXAM QUESTIONS</span>
+    <h3>Pre-Start Browser &amp; Cookie Check</h3>
+    <p>This sample dummy form prevents students from viewing or copying real quiz questions before starting. Use it to verify your browser loads embedded forms smoothly.</p>
+    <div class="sample-box">
+      <strong>Sample Practice Item (Not Graded):</strong>
+      <label><input type="radio" name="sampleOpt" /> Sample Option A — Browser frame rendered cleanly</label>
+      <label><input type="radio" name="sampleOpt" /> Sample Option B — Ready to sign in with @pmms.edu.ph</label>
+      <input type="text" placeholder="Sample test input (not recorded)..." />
+    </div>
+    <button type="button" onclick="document.getElementById('dummyMsg').textContent = 'Dummy check passed! You can now close this test and start your proctored quiz.';">Run Sample Check</button>
+    <div id="dummyMsg"></div>
+  </div>
+</body>
+</html>`;
+      }
+
       let parsedTitle = 'PMMS Online Assessment';
       let parsedDuration = 45;
       let parsedWarnings = 3;
+      let parsedCameraRequired = true;
 
       const compactBundle = params.get('c');
       if (compactBundle) {
@@ -729,11 +829,14 @@
           if (decoded.q) parsedTitle = String(decoded.q);
           if (decoded.t) parsedDuration = parseInt(decoded.t, 10) || 45;
           if (decoded.w) parsedWarnings = parseInt(decoded.w, 10) || 3;
+          if (typeof decoded.m !== 'undefined') parsedCameraRequired = decoded.m !== 0 && decoded.m !== false;
         } catch (_) {}
       } else {
         parsedTitle = decodeURIComponent(params.get('q') || params.get('title') || 'PMMS Online Assessment');
         parsedDuration = parseInt(params.get('t') || params.get('time') || '45', 10) || 45;
         parsedWarnings = parseInt(params.get('w') || params.get('warn') || '3', 10) || 3;
+        const camParam = params.get('m') || params.get('cam');
+        if (camParam === '0' || camParam === 'false') parsedCameraRequired = false;
       }
 
       const encodedForm = params.get('f') || params.get('form');
@@ -744,7 +847,8 @@
         formKey: encodedForm || 'default',
         title: parsedTitle,
         durationMins: Math.max(1, parsedDuration),
-        maxWarnings: Math.max(1, parsedWarnings)
+        maxWarnings: Math.max(1, parsedWarnings),
+        cameraRequired: parsedCameraRequired
       };
 
       // =========================================================
@@ -773,7 +877,7 @@
         email: ''
       };
 
-      const STORAGE_KEY = `pmms_qg_attempt_${btoa(quizConfig.formKey).slice(0, 24)}`;
+      const STORAGE_KEY = `pmms_ag_attempt_${btoa(quizConfig.formKey).slice(0, 24)}`;
 
       // =========================================================
       // 3. INSTRUCTOR VIEW LOGIC
@@ -788,6 +892,7 @@
         const copyLinkBtn = document.getElementById('copyLinkBtn');
         const previewStudentBtn = document.getElementById('previewStudentBtn');
         const linkLengthBadge = document.getElementById('linkLengthBadge');
+        const cameraModeSelect = document.getElementById('cameraModeSelect');
 
         setupForm.addEventListener('submit', function (e) {
           e.preventDefault();
@@ -797,6 +902,7 @@
           const title = document.getElementById('quizTitleInput').value.trim() || 'PMMS Online Assessment';
           const mins = parseInt(document.getElementById('durationInput').value, 10) || 45;
           const warn = parseInt(document.getElementById('maxWarningsInput').value, 10) || 3;
+          const camRequired = cameraModeSelect.value !== '0';
 
           const checked = inspectFormInput(rawForm);
           if (checked.error) {
@@ -811,6 +917,7 @@
           if (title !== 'PMMS Online Assessment') bundleObj.q = title;
           if (mins !== 45) bundleObj.t = mins;
           if (warn !== 3) bundleObj.w = warn;
+          if (!camRequired) bundleObj.m = 0;
 
           let finalUrl = `${baseUrl}?f=${encodeURIComponent(checked.code)}`;
           if (Object.keys(bundleObj).length > 0) {
@@ -846,6 +953,15 @@
       });
       document.getElementById('modalStrikeLimitNote').textContent = String(quizConfig.maxWarnings);
 
+      if (!quizConfig.cameraRequired) {
+        document.getElementById('gateCameraSection').classList.add('hidden');
+        document.getElementById('gateCameraRuleItem').classList.add('hidden');
+        document.getElementById('gateCameraDisabledNote').classList.remove('hidden');
+        document.getElementById('floatingCamCard').classList.add('hidden');
+        document.getElementById('shotCounterPill').classList.add('hidden');
+        document.getElementById('snapshotSection').classList.add('hidden');
+      }
+
       const savedAttemptRaw = localStorage.getItem(STORAGE_KEY);
       if (savedAttemptRaw) {
         try {
@@ -860,7 +976,7 @@
       }
 
       // =========================================================
-      // 5. PRE-START COOKIE / LOGIN HELPER & FORM TEST (NO TIMER/STRIKES)
+      // 5. PRE-START COOKIE / LOGIN HELPER & DUMMY TEST (NO TIMER/STRIKES)
       // =========================================================
       const testFormBeforeStartBtn = document.getElementById('testFormBeforeStartBtn');
       const hidePretestBtn = document.getElementById('hidePretestBtn');
@@ -872,8 +988,9 @@
       testFormBeforeStartBtn.addEventListener('click', function () {
         pretestFrameContainer.classList.remove('hidden');
         hidePretestBtn.classList.remove('hidden');
-        if (pretestFormFrame.src !== quizConfig.formUrl) {
-          pretestFormFrame.src = quizConfig.formUrl;
+        if (!pretestFormFrame.srcdoc) {
+          pretestFormFrame.src = 'about:blank';
+          pretestFormFrame.srcdoc = buildDummyTestFormHtml();
         }
       });
 
@@ -884,7 +1001,7 @@
 
       confirmFormReadyBtn.addEventListener('click', function () {
         formTestedBeforeStart = true;
-        formCheckStatusBadge.textContent = 'Form & Session Verified';
+        formCheckStatusBadge.textContent = 'Dummy Check Verified';
         formCheckStatusBadge.className =
           'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
       });
@@ -918,7 +1035,7 @@
           emailErrorMsg.classList.add('hidden');
         }
 
-        const camOk = Boolean(mediaStream && mediaStream.getVideoTracks().some(t => t.readyState === 'live'));
+        const camOk = !quizConfig.cameraRequired || Boolean(mediaStream && mediaStream.getVideoTracks().some(t => t.readyState === 'live'));
         const ackOk = Boolean(acknowledgeRulesCheckbox.checked);
         startQuizBtn.disabled = !(nameOk && emailOk && camOk && ackOk);
       }
@@ -927,25 +1044,27 @@
       studentEmailInput.addEventListener('input', updateStartButtonState);
       acknowledgeRulesCheckbox.addEventListener('change', updateStartButtonState);
 
-      enableCamBtn.addEventListener('click', async function () {
-        camErrorMsg.classList.add('hidden');
-        try {
-          mediaStream = await navigator.mediaDevices.getUserMedia({
-            video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' },
-            audio: false
-          });
-          gateVideo.srcObject = mediaStream;
-          gateVideo.classList.remove('hidden');
-          gateCamPlaceholder.classList.add('hidden');
-          camStatusLabel.textContent = 'Camera Verified';
-          camStatusLabel.className = 'text-[11px] font-bold text-emerald-600';
-          updateStartButtonState();
-        } catch (err) {
-          camErrorMsg.textContent =
-            'Unable to access camera. Please allow camera permissions in your browser and ensure no other app (like Google Meet on mobile) is locking the camera.';
-          camErrorMsg.classList.remove('hidden');
-        }
-      });
+      if (enableCamBtn) {
+        enableCamBtn.addEventListener('click', async function () {
+          camErrorMsg.classList.add('hidden');
+          try {
+            mediaStream = await navigator.mediaDevices.getUserMedia({
+              video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' },
+              audio: false
+            });
+            gateVideo.srcObject = mediaStream;
+            gateVideo.classList.remove('hidden');
+            gateCamPlaceholder.classList.add('hidden');
+            camStatusLabel.textContent = 'Camera Verified';
+            camStatusLabel.className = 'text-[11px] font-bold text-emerald-600';
+            updateStartButtonState();
+          } catch (err) {
+            camErrorMsg.textContent =
+              'Unable to access camera. Please allow camera permissions in your browser and ensure no other app (like Google Meet on mobile) is locking the camera.';
+            camErrorMsg.classList.remove('hidden');
+          }
+        });
+      }
 
       // =========================================================
       // 7. WEBCAM SNAPSHOT ENGINE (START, EVERY 10 MINS, END)
@@ -954,6 +1073,7 @@
       const captureCanvas = document.getElementById('captureCanvas');
 
       function captureSnapshot(checkpointLabel) {
+        if (!quizConfig.cameraRequired) return;
         const videoEl = activeVideo.srcObject ? activeVideo : gateVideo;
         if (!videoEl || videoEl.readyState < 2) return;
 
@@ -998,7 +1118,7 @@
         studentInfo.name = studentNameInput.value.trim();
         studentInfo.email = studentEmailInput.value.trim().toLowerCase();
 
-        // Clear pre-test iframe before starting live session
+        pretestFormFrame.removeAttribute('srcdoc');
         pretestFormFrame.src = 'about:blank';
 
         gatekeeperView.classList.add('hidden');
@@ -1010,18 +1130,36 @@
         document.getElementById('strikeCounterText').textContent = `0 / ${quizConfig.maxWarnings}`;
         document.getElementById('modalMaxStrikes').textContent = String(quizConfig.maxWarnings);
 
-        activeVideo.srcObject = mediaStream;
+        if (quizConfig.cameraRequired && mediaStream) {
+          activeVideo.srcObject = mediaStream;
+        }
         document.getElementById('googleFormFrame').src = quizConfig.formUrl;
 
         quizActive = true;
 
-        setTimeout(() => captureSnapshot('Start (0m)'), 800);
+        if (quizConfig.cameraRequired) {
+          setTimeout(() => captureSnapshot('Start (0m)'), 800);
 
-        snapshotInterval = setInterval(() => {
-          if (!quizActive || quizEnded) return;
-          elapsedMinutes += 10;
-          captureSnapshot(`${elapsedMinutes}m Mark`);
-        }, 10 * 60 * 1000);
+          snapshotInterval = setInterval(() => {
+            if (!quizActive || quizEnded) return;
+            elapsedMinutes += 10;
+            captureSnapshot(`${elapsedMinutes}m Mark`);
+          }, 10 * 60 * 1000);
+
+          cameraWatchInterval = setInterval(() => {
+            if (!quizActive || quizEnded) return;
+            const track = mediaStream && mediaStream.getVideoTracks()[0];
+            const camCard = document.getElementById('floatingCamCard');
+            const camLiveStatus = document.getElementById('camLiveStatus');
+            if (!track || track.readyState !== 'live' || track.muted) {
+              camCard.classList.add('camera-alert');
+              camLiveStatus.textContent = 'Cam Interrupted!';
+            } else {
+              camCard.classList.remove('camera-alert');
+              camLiveStatus.textContent = 'Cam Active';
+            }
+          }, 2500);
+        }
 
         updateTimerUI();
         timerInterval = setInterval(() => {
@@ -1032,20 +1170,6 @@
             finalizeQuiz('Time Expired (Auto-Ended)', true);
           }
         }, 1000);
-
-        cameraWatchInterval = setInterval(() => {
-          if (!quizActive || quizEnded) return;
-          const track = mediaStream && mediaStream.getVideoTracks()[0];
-          const camCard = document.getElementById('floatingCamCard');
-          const camLiveStatus = document.getElementById('camLiveStatus');
-          if (!track || track.readyState !== 'live' || track.muted) {
-            camCard.classList.add('camera-alert');
-            camLiveStatus.textContent = 'Cam Interrupted!';
-          } else {
-            camCard.classList.remove('camera-alert');
-            camLiveStatus.textContent = 'Cam Active';
-          }
-        }, 2500);
       });
 
       function updateTimerUI() {
@@ -1116,13 +1240,19 @@
         document.getElementById('warningModal').classList.add('hidden');
       });
 
-      document.getElementById('finishQuizBtn').addEventListener('click', function () {
-        const confirmed = window.confirm(
-          'Have you already clicked the "Submit" button inside the Google Form?\n\nClick OK to end proctoring and generate your Verification Receipt (remember to submit your receipt to Google Classroom).'
-        );
-        if (confirmed) {
-          finalizeQuiz('Completed & Submitted (Submit Receipt to GClassroom)', false);
-        }
+      // Open Centered Blur Overlay Over Form ("Your response has been recorded")
+      const postSubmitBlurOverlay = document.getElementById('postSubmitBlurOverlay');
+      document.getElementById('openSubmitOverlayBtn').addEventListener('click', function () {
+        postSubmitBlurOverlay.classList.remove('hidden');
+      });
+
+      document.getElementById('backToFormBtn').addEventListener('click', function () {
+        postSubmitBlurOverlay.classList.add('hidden');
+      });
+
+      document.getElementById('centerFinishQuizBtn').addEventListener('click', function () {
+        postSubmitBlurOverlay.classList.add('hidden');
+        finalizeQuiz('Completed & Submitted (Submit Receipt to GClassroom)', false);
       });
 
       // =========================================================
@@ -1147,7 +1277,9 @@
         clearInterval(snapshotInterval);
         clearInterval(cameraWatchInterval);
 
-        captureSnapshot(isTerminated ? 'Auto-End' : 'Finish');
+        if (quizConfig.cameraRequired) {
+          captureSnapshot(isTerminated ? 'Auto-End' : 'Finish');
+        }
 
         if (mediaStream) {
           mediaStream.getTracks().forEach(track => track.stop());
@@ -1163,6 +1295,7 @@
           isTerminated: isTerminated,
           completedAt: completedAt,
           pretestVerified: formTestedBeforeStart,
+          cameraRequired: quizConfig.cameraRequired,
           snapshots: snapshots
         };
         record.hash = computeVerificationHash(record);
@@ -1176,6 +1309,7 @@
           } catch (__) {}
         }
 
+        postSubmitBlurOverlay.classList.add('hidden');
         document.getElementById('warningModal').classList.add('hidden');
         activeQuizView.classList.add('hidden');
         renderReceiptScreen(record);
@@ -1206,23 +1340,29 @@
         document.getElementById('recOutcome').textContent = record.outcome;
         document.getElementById('recHash').textContent = record.hash;
 
-        const gallery = document.getElementById('snapshotGallery');
-        gallery.innerHTML = '';
-        const shots = record.snapshots || [];
-        document.getElementById('recPhotoCount').textContent = `${shots.length} photo${shots.length === 1 ? '' : 's'}`;
+        const snapshotSection = document.getElementById('snapshotSection');
+        if (record.cameraRequired === false) {
+          snapshotSection.classList.add('hidden');
+        } else {
+          snapshotSection.classList.remove('hidden');
+          const gallery = document.getElementById('snapshotGallery');
+          gallery.innerHTML = '';
+          const shots = record.snapshots || [];
+          document.getElementById('recPhotoCount').textContent = `${shots.length} photo${shots.length === 1 ? '' : 's'}`;
 
-        shots.forEach(shot => {
-          const card = document.createElement('div');
-          card.className = 'rounded-xl overflow-hidden border border-slate-200 bg-slate-900';
-          card.innerHTML = `
-            <img src="${shot.dataUrl}" alt="${shot.label}" class="w-full aspect-video object-cover" />
-            <div class="px-2.5 py-1.5 bg-white text-[11px] flex items-center justify-between">
-              <span class="font-bold text-slate-800">${shot.label}</span>
-              <span class="text-slate-500">${shot.timeStr}</span>
-            </div>
-          `;
-          gallery.appendChild(card);
-        });
+          shots.forEach(shot => {
+            const card = document.createElement('div');
+            card.className = 'rounded-xl overflow-hidden border border-slate-200 bg-slate-900';
+            card.innerHTML = `
+              <img src="${shot.dataUrl}" alt="${shot.label}" class="w-full aspect-video object-cover" />
+              <div class="px-2.5 py-1.5 bg-white text-[11px] flex items-center justify-between">
+                <span class="font-bold text-slate-800">${shot.label}</span>
+                <span class="text-slate-500">${shot.timeStr}</span>
+              </div>
+            `;
+            gallery.appendChild(card);
+          });
+        }
 
         document.getElementById('downloadReceiptPngBtn').onclick = () => downloadReceiptAsPng(record);
       }
@@ -1231,11 +1371,12 @@
       // 11. COMPILE RECEIPT + SNAPSHOTS INTO DOWNLOADABLE PNG
       // =========================================================
       function downloadReceiptAsPng(record) {
-        const shots = record.snapshots || [];
+        const showPhotos = record.cameraRequired !== false;
+        const shots = showPhotos ? (record.snapshots || []) : [];
         const cols = 3;
-        const rows = Math.max(1, Math.ceil(shots.length / cols));
+        const rows = showPhotos ? Math.max(1, Math.ceil(shots.length / cols)) : 0;
         const canvasW = 900;
-        const headerH = 305;
+        const headerH = showPhotos ? 305 : 265;
         const thumbW = 270;
         const thumbH = 202;
         const gap = 20;
@@ -1255,7 +1396,7 @@
 
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 24px Inter, sans-serif';
-        ctx.fillText('PMMS QuizGuard — Proctoring Verification Receipt', 30, 42);
+        ctx.fillText('PMMS Assessment Guard — Proctoring Verification Receipt', 30, 42);
         ctx.font = '14px Inter, sans-serif';
         ctx.fillText(`${record.outcome}  •  ${record.completedAt}`, 30, 70);
 
@@ -1273,6 +1414,15 @@
         ctx.fillStyle = '#991b1b';
         ctx.font = 'bold 12px Inter, sans-serif';
         ctx.fillText('SUBMIT THIS RECEIPT TO GOOGLE CLASSROOM: No receipt submission = no score count & considered failed.', 42, 220);
+
+        if (!showPhotos) {
+          ctx.fillStyle = '#475569';
+          ctx.font = 'bold 12px Inter, sans-serif';
+          ctx.fillText('Camera Monitoring Mode: Disabled by Instructor (No Webcam Snapshots Captured)', 30, 265);
+          drawPngFooter(ctx, canvasW, canvasH);
+          triggerPngSave(outCanvas, record);
+          return;
+        }
 
         ctx.fillStyle = '#475569';
         ctx.font = 'bold 13px Inter, sans-serif';
@@ -1321,7 +1471,7 @@
       function triggerPngSave(canvas, record) {
         const link = document.createElement('a');
         const safeEmail = record.email.split('@')[0] || 'student';
-        link.download = `PMMS-QuizGuard-Receipt-${safeEmail}.png`;
+        link.download = `PMMS-Assessment-Guard-Receipt-${safeEmail}.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
       }
