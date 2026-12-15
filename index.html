@@ -296,6 +296,76 @@
             </div>
           </div>
 
+          <!-- Pre-Start Cookie & @pmms.edu.ph Login Helper + Test Form Before Timer -->
+          <div class="bg-indigo-50/80 border border-indigo-200 rounded-xl p-4 space-y-3 text-xs text-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-bold text-indigo-950 uppercase tracking-wider text-[11px]">
+                  Step A — Pre-Start @pmms.edu.ph Login, Cookie Check &amp; Form Test (Zero Strikes / Timer Paused)
+                </p>
+                <p class="text-slate-600 mt-0.5">
+                  Fix Google sign-in or essential cookie blocks <em>before</em> the timer or camera snapshots begin.
+                </p>
+              </div>
+              <span id="formCheckStatusBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                Form Not Tested Yet
+              </span>
+            </div>
+
+            <div class="bg-white/90 border border-indigo-100 rounded-lg p-3 space-y-1.5 text-[11px] text-slate-700">
+              <p class="font-semibold text-indigo-950">If you see a "cookies" or sign-in prompt:</p>
+              <ul class="list-disc pl-4 space-y-1">
+                <li><strong>Open in Full Safari or Chrome:</strong> If opened from Messenger or another chat app, tap the browser/compass menu to open in full <strong>Safari</strong> or <strong>Google Chrome</strong>.</li>
+                <li><strong>Sign Into @pmms.edu.ph First:</strong> Use the button below to open Google in a separate tab, sign into your <strong>@pmms.edu.ph</strong> account, and finish any verification code before returning here.</li>
+                <li><strong>Allow Essential Cookies:</strong> Tap <strong>Allow cookies</strong> / <strong>Payagan ang cookies</strong> if prompted, or on iPhone Safari go to <strong>Settings &rarr; Safari</strong> (or <strong>Settings &rarr; Apps &rarr; Safari</strong>) and allow cross-site tracking/cookies if blocked.</li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <a
+                href="https://accounts.google.com/ServiceLogin?continue=https%3A%2F%2Fdocs.google.com%2Fforms%2F"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3.5 py-2 bg-white hover:bg-slate-100 text-indigo-900 font-semibold rounded-lg border border-indigo-300 transition"
+              >
+                1. Open Google Sign-In Tab &nearr;
+              </a>
+              <button
+                type="button"
+                id="testFormBeforeStartBtn"
+                class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition cursor-pointer"
+              >
+                2. Test Form Load Before Timer
+              </button>
+              <button
+                type="button"
+                id="hidePretestBtn"
+                class="hidden px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold rounded-lg transition cursor-pointer"
+              >
+                Hide Test Frame
+              </button>
+            </div>
+
+            <!-- Pre-Start Preview Frame (No Timer, No Camera Snapshots, No Strikes) -->
+            <div id="pretestFrameContainer" class="hidden pt-2 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 text-white px-3 py-2 rounded-lg text-[11px]">
+                <span>Pre-Start Preview — Timer &amp; Tab Strikes Are OFF</span>
+                <button
+                  type="button"
+                  id="confirmFormReadyBtn"
+                  class="px-3 py-1 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold rounded-md transition cursor-pointer"
+                >
+                  Confirm Form &amp; @pmms.edu.ph Loaded OK
+                </button>
+              </div>
+              <iframe
+                id="pretestFormFrame"
+                src="about:blank"
+                class="w-full h-80 bg-white rounded-xl border border-indigo-200"
+              ></iframe>
+            </div>
+          </div>
+
           <!-- Student Name & Email -->
           <div class="space-y-3">
             <div>
@@ -696,6 +766,7 @@
       let cameraWatchInterval = null;
       let lastBlurTimestamp = 0;
       let elapsedMinutes = 0;
+      let formTestedBeforeStart = false;
 
       let studentInfo = {
         name: '',
@@ -789,7 +860,37 @@
       }
 
       // =========================================================
-      // 5. CAMERA, @PMMS.EDU.PH & BRIEFING ACKNOWLEDGMENT
+      // 5. PRE-START COOKIE / LOGIN HELPER & FORM TEST (NO TIMER/STRIKES)
+      // =========================================================
+      const testFormBeforeStartBtn = document.getElementById('testFormBeforeStartBtn');
+      const hidePretestBtn = document.getElementById('hidePretestBtn');
+      const pretestFrameContainer = document.getElementById('pretestFrameContainer');
+      const pretestFormFrame = document.getElementById('pretestFormFrame');
+      const confirmFormReadyBtn = document.getElementById('confirmFormReadyBtn');
+      const formCheckStatusBadge = document.getElementById('formCheckStatusBadge');
+
+      testFormBeforeStartBtn.addEventListener('click', function () {
+        pretestFrameContainer.classList.remove('hidden');
+        hidePretestBtn.classList.remove('hidden');
+        if (pretestFormFrame.src !== quizConfig.formUrl) {
+          pretestFormFrame.src = quizConfig.formUrl;
+        }
+      });
+
+      hidePretestBtn.addEventListener('click', function () {
+        pretestFrameContainer.classList.add('hidden');
+        hidePretestBtn.classList.add('hidden');
+      });
+
+      confirmFormReadyBtn.addEventListener('click', function () {
+        formTestedBeforeStart = true;
+        formCheckStatusBadge.textContent = 'Form & Session Verified';
+        formCheckStatusBadge.className =
+          'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
+      });
+
+      // =========================================================
+      // 6. CAMERA, @PMMS.EDU.PH & BRIEFING ACKNOWLEDGMENT
       // =========================================================
       const studentNameInput = document.getElementById('studentNameInput');
       const studentEmailInput = document.getElementById('studentEmailInput');
@@ -847,7 +948,7 @@
       });
 
       // =========================================================
-      // 6. WEBCAM SNAPSHOT ENGINE (START, EVERY 10 MINS, END)
+      // 7. WEBCAM SNAPSHOT ENGINE (START, EVERY 10 MINS, END)
       // =========================================================
       const activeVideo = document.getElementById('activeVideo');
       const captureCanvas = document.getElementById('captureCanvas');
@@ -889,13 +990,16 @@
       }
 
       // =========================================================
-      // 7. START QUIZ & PROCTORING MONITORS
+      // 8. START QUIZ & PROCTORING MONITORS
       // =========================================================
       startQuizBtn.addEventListener('click', function () {
         if (startQuizBtn.disabled) return;
 
         studentInfo.name = studentNameInput.value.trim();
         studentInfo.email = studentEmailInput.value.trim().toLowerCase();
+
+        // Clear pre-test iframe before starting live session
+        pretestFormFrame.src = 'about:blank';
 
         gatekeeperView.classList.add('hidden');
         activeQuizView.classList.remove('hidden');
@@ -952,7 +1056,7 @@
       }
 
       // =========================================================
-      // 8. TAB-SWITCH & WINDOW BLUR DETECTION (IFRAME SAFE)
+      // 9. TAB-SWITCH & WINDOW BLUR DETECTION (IFRAME SAFE)
       // =========================================================
       function playWarningBeep() {
         try {
@@ -1022,7 +1126,7 @@
       });
 
       // =========================================================
-      // 9. FINALIZE SESSION, STOP CAMERA & GENERATE RECEIPT
+      // 10. FINALIZE SESSION, STOP CAMERA & GENERATE RECEIPT
       // =========================================================
       function computeVerificationHash(record) {
         const raw = `${record.email}|${record.title}|${record.warnings}|${record.outcome}|${record.completedAt}`;
@@ -1058,6 +1162,7 @@
           outcome: outcomeText,
           isTerminated: isTerminated,
           completedAt: completedAt,
+          pretestVerified: formTestedBeforeStart,
           snapshots: snapshots
         };
         record.hash = computeVerificationHash(record);
@@ -1123,7 +1228,7 @@
       }
 
       // =========================================================
-      // 10. COMPILE RECEIPT + SNAPSHOTS INTO DOWNLOADABLE PNG
+      // 11. COMPILE RECEIPT + SNAPSHOTS INTO DOWNLOADABLE PNG
       // =========================================================
       function downloadReceiptAsPng(record) {
         const shots = record.snapshots || [];
@@ -1160,7 +1265,6 @@
         ctx.fillText(`Assessment: ${record.title}`, 30, 153);
         ctx.fillText(`Tab Warnings: ${record.warnings}    |    Verification Hash: ${record.hash}`, 30, 178);
 
-        // Receipt submission reminder box on PNG
         ctx.fillStyle = '#fef2f2';
         ctx.fillRect(30, 194, canvasW - 60, 42);
         ctx.strokeStyle = '#fecaca';
