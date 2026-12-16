@@ -64,7 +64,7 @@
           </div>
           <h2 class="text-xl sm:text-2xl font-bold">Generate Proctored Quiz Link</h2>
           <p class="text-sm text-slate-300 mt-1">
-            Create an ultra-compact student quiz link with optional live camera snapshots every 10 minutes and strike tab-switch enforcement.
+            Create an ultra-compact student quiz link with optional live camera snapshots, random tap-to-verify checks, and strike alerts.
           </p>
         </div>
 
@@ -81,7 +81,7 @@
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent"
             />
             <p class="text-xs text-slate-500 mt-1">
-              Use the full <code>/forms/d/e/.../viewform</code> link (do not use <code>forms.gle</code> short links or "File upload" questions).
+              Use the full <code>/forms/d/e/.../viewform</code> responder link from Google Forms &rarr; Send (avoid editor <code>/forms/d/&lt;id&gt;/edit</code> or <code>forms.gle</code> links).
             </p>
             <p id="formLinkWarning" class="hidden text-xs text-red-600 font-semibold mt-1"></p>
           </div>
@@ -131,20 +131,53 @@
             </div>
           </div>
 
-          <!-- Camera Monitoring Option -->
-          <div>
-            <label for="cameraModeSelect" class="block text-sm font-semibold text-slate-700 mb-1">
-              Camera Monitoring Option
-            </label>
-            <select
-              id="cameraModeSelect"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
-            >
-              <option value="1" selected>Required — Live Webcam + 10-Minute Snapshots</option>
-              <option value="0">Not Required — Tab/Focus Monitoring &amp; Receipt Only (No Camera)</option>
-            </select>
-            <p class="text-xs text-slate-500 mt-1">
-              Choose whether students must enable their camera or take this quiz/exam without camera monitoring.
+          <!-- Camera Monitoring & Random Tap-to-Verify Options -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cameraModeSelect" class="block text-sm font-semibold text-slate-700 mb-1">
+                Camera Monitoring Option
+              </label>
+              <select
+                id="cameraModeSelect"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+              >
+                <option value="1" selected>Required — Live Webcam + Snapshots</option>
+                <option value="0">Not Required — No Camera</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="tapVerifySelect" class="block text-sm font-semibold text-slate-700 mb-1">
+                Random Tap-to-Verify Check
+              </label>
+              <select
+                id="tapVerifySelect"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+              >
+                <option value="1" selected>Enabled — Random 3–6 Min Liveness Check</option>
+                <option value="0">Disabled — No Pop-Up Tap Checks</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Subject Teacher Strike Alert Email Only (Webhook Pre-Configured) -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="teacherEmailInput" class="block text-xs font-bold text-slate-800 uppercase tracking-wider">
+                Subject Teacher Strike Alert Email
+              </label>
+              <span id="webhookReadyBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+                Auto-Alert Service Active
+              </span>
+            </div>
+            <input
+              type="email"
+              id="teacherEmailInput"
+              placeholder="subject.teacher@pmms.edu.ph"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+            />
+            <p class="text-xs text-slate-600">
+              Enter the subject teacher's email to receive automatic email notifications whenever a student triggers a tab-switch strike.
             </p>
           </div>
 
@@ -152,7 +185,7 @@
             <p class="font-semibold text-blue-950">Recommended Google Form Settings:</p>
             <ul class="list-disc pl-4 space-y-1 text-blue-800">
               <li>Turn on <strong>Restrict to users in PMMS</strong> (<code>@pmms.edu.ph</code>) under Settings &rarr; Responses.</li>
-              <li>Turn on <strong>Limit to 1 response</strong> so students cannot submit twice from another device or incognito window.</li>
+              <li>Turn on <strong>Limit to 1 response</strong> so students cannot submit twice from a second phone or incognito window.</li>
             </ul>
           </div>
 
@@ -279,7 +312,7 @@
               <li id="gateCameraRuleItem" class="flex items-start gap-2">
                 <span class="text-blue-600 font-bold">3.</span>
                 <span>
-                  <strong>Live Camera &amp; 10-Minute Snapshots:</strong> Keep your camera active throughout the quiz. Automatic timestamped snapshots are captured at <strong>Start</strong>, every <strong>10 minutes</strong>, and at <strong>Completion</strong>.
+                  <strong>Live Camera, Framing &amp; No Second Phone:</strong> Keep your face and workspace visible throughout the quiz without using a second device. Automatic snapshots are captured at <strong>Start</strong>, every <strong>10 minutes</strong>, during <strong>Random Tap-to-Verify checks</strong>, and at <strong>Completion</strong>.
                 </span>
               </li>
               <li class="flex items-start gap-2">
@@ -333,8 +366,8 @@
               <p class="font-semibold text-indigo-950">Before clicking Start Proctored Quiz:</p>
               <ul class="list-disc pl-4 space-y-1">
                 <li><strong>Open in Full Safari or Chrome:</strong> If opened from Messenger or another chat app, tap the browser/compass menu to open in full <strong>Safari</strong> or <strong>Google Chrome</strong>.</li>
-                <li><strong>Sign Into @pmms.edu.ph First:</strong> Open Google in a separate tab, sign into your <strong>@pmms.edu.ph</strong> account, and complete any verification code first.</li>
-                <li><strong>Allow Essential Cookies:</strong> Tap <strong>Allow cookies</strong> / <strong>Payagan ang cookies</strong> if prompted, or on iPhone Safari go to <strong>Settings &rarr; Safari</strong> (or <strong>Settings &rarr; Apps &rarr; Safari</strong>) and allow cross-site tracking/cookies if blocked.</li>
+                <li><strong>Sign Into @pmms.edu.ph Only:</strong> Sign out of personal Gmail accounts on this browser and sign into your <strong>@pmms.edu.ph</strong> account first to prevent Google 401 errors.</li>
+                <li><strong>Allow Essential Cookies:</strong> Tap <strong>Allow cookies</strong> / <strong>Payagan ang cookies</strong> if prompted, or allow cross-site cookies in browser settings.</li>
               </ul>
             </div>
 
@@ -449,7 +482,7 @@
               class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-blue-600"
             />
             <span>
-              I confirm I am logged into my <strong>@pmms.edu.ph</strong> account on this browser, will submit my receipt to <strong>Google Classroom</strong> (knowing no submission means no score and is considered failed), and understand that <span class="gateStrikeLimitText">3</span> strikes means answered questions will not be recorded and no score will be stipulated.
+              I confirm I am logged into my <strong>@pmms.edu.ph</strong> account on this browser, will not use a second phone, will submit my receipt to <strong>Google Classroom</strong> (knowing no submission means no score and is considered failed), and understand that <span class="gateStrikeLimitText">3</span> strikes means answered questions will not be recorded and no score will be stipulated.
             </span>
           </label>
 
@@ -486,6 +519,11 @@
               <span>Shots: <strong id="shotCountDisplay">1</strong></span>
             </div>
 
+            <!-- Tap-Verify Counter -->
+            <div id="tapVerifyCounterPill" class="hidden sm:flex items-center gap-1.5 bg-indigo-50 px-2.5 py-1.5 rounded-lg text-xs text-indigo-800 border border-indigo-200 font-semibold">
+              <span>Checks: <strong id="tapCheckSummaryText">0/0</strong></span>
+            </div>
+
             <!-- Strike Counter -->
             <div id="strikeBadge" class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-800 px-3 py-1.5 rounded-lg text-xs font-bold">
               <span>Warnings:</span>
@@ -517,6 +555,31 @@
           </span>
           <span class="text-amber-300 font-medium">System issue or help? Reach out to your professor.</span>
         </div>
+      </div>
+
+      <!-- Random Tap-to-Verify Pop-Up Toast (Non-Blocking Attention & Liveness Check) -->
+      <div
+        id="tapVerifyToast"
+        class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md bg-indigo-950 text-white rounded-2xl shadow-2xl border-2 border-indigo-400 p-4 flex items-center justify-between gap-3"
+      >
+        <div class="space-y-0.5">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+              Random Attention Check (<span id="tapCountdownText">15</span>s)
+            </span>
+          </div>
+          <p class="text-xs text-indigo-100">
+            Tap confirm to verify you are actively at your screen.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="confirmTapVerifyBtn"
+          class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold rounded-xl shadow-sm transition cursor-pointer whitespace-nowrap"
+        >
+          I'm Here &mdash; Verify
+        </button>
       </div>
 
       <!-- Embedded Google Form Container + Centered Blur Post-Submission Overlay -->
@@ -642,10 +705,14 @@
               <strong id="recWarnings" class="text-slate-900">—</strong>
             </div>
             <div>
+              <span class="text-slate-500 block">Random Tap-to-Verify</span>
+              <strong id="recTapChecks" class="text-slate-900">—</strong>
+            </div>
+            <div>
               <span class="text-slate-500 block">Session Status</span>
               <strong id="recOutcome" class="text-slate-900">—</strong>
             </div>
-            <div>
+            <div class="sm:col-span-2">
               <span class="text-slate-500 block">Verification Hash</span>
               <code id="recHash" class="text-blue-700 font-bold">—</code>
             </div>
@@ -655,7 +722,7 @@
           <div id="snapshotSection" class="space-y-2.5">
             <div class="flex items-center justify-between">
               <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
-                Captured Webcam Checkpoints (10-Min Intervals)
+                Captured Webcam Checkpoints (10-Min &amp; Random Tap Checks)
               </h3>
               <span id="recPhotoCount" class="text-xs text-slate-500">0 photos</span>
             </div>
@@ -720,6 +787,16 @@
 
   <script>
     (function () {
+      // =========================================================
+      // 0. CENTRAL GOOGLE APPS SCRIPT WEBHOOK (PRE-CONFIGURED)
+      // =========================================================
+      const DEFAULT_ALERT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbz4paHYrs1DkrhEJxbD5D_jNKAgA1FDxFZ1TtaSzzHOEzSqT4PyWH45-0ahaMSLyYAANQ/exec';
+
+      function getActiveWebhookUrl(overrideUrl) {
+        const candidate = (overrideUrl || DEFAULT_ALERT_WEBHOOK_URL || '').trim();
+        return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/i.test(candidate) ? candidate : '';
+      }
+
       // =========================================================
       // 1. ULTRA-COMPACT URL ENCODING & DECODING (?f=...&c=...)
       // =========================================================
@@ -821,6 +898,9 @@
       let parsedDuration = 45;
       let parsedWarnings = 3;
       let parsedCameraRequired = true;
+      let parsedTapVerifyEnabled = true;
+      let parsedTeacherEmail = '';
+      let parsedAlertWebhook = '';
 
       const compactBundle = params.get('c');
       if (compactBundle) {
@@ -830,6 +910,9 @@
           if (decoded.t) parsedDuration = parseInt(decoded.t, 10) || 45;
           if (decoded.w) parsedWarnings = parseInt(decoded.w, 10) || 3;
           if (typeof decoded.m !== 'undefined') parsedCameraRequired = decoded.m !== 0 && decoded.m !== false;
+          if (typeof decoded.v !== 'undefined') parsedTapVerifyEnabled = decoded.v !== 0 && decoded.v !== false;
+          if (decoded.e) parsedTeacherEmail = String(decoded.e);
+          if (decoded.u) parsedAlertWebhook = String(decoded.u);
         } catch (_) {}
       } else {
         parsedTitle = decodeURIComponent(params.get('q') || params.get('title') || 'PMMS Online Assessment');
@@ -837,6 +920,9 @@
         parsedWarnings = parseInt(params.get('w') || params.get('warn') || '3', 10) || 3;
         const camParam = params.get('m') || params.get('cam');
         if (camParam === '0' || camParam === 'false') parsedCameraRequired = false;
+        const tapParam = params.get('v') || params.get('tap');
+        if (tapParam === '0' || tapParam === 'false') parsedTapVerifyEnabled = false;
+        if (params.get('e')) parsedTeacherEmail = decodeURIComponent(params.get('e'));
       }
 
       const encodedForm = params.get('f') || params.get('form');
@@ -848,7 +934,10 @@
         title: parsedTitle,
         durationMins: Math.max(1, parsedDuration),
         maxWarnings: Math.max(1, parsedWarnings),
-        cameraRequired: parsedCameraRequired
+        cameraRequired: parsedCameraRequired,
+        tapVerifyEnabled: parsedTapVerifyEnabled,
+        teacherEmail: parsedTeacherEmail,
+        alertWebhook: getActiveWebhookUrl(parsedAlertWebhook)
       };
 
       // =========================================================
@@ -872,6 +961,16 @@
       let elapsedMinutes = 0;
       let formTestedBeforeStart = false;
 
+      // Random Tap-to-Verify State
+      let tapTotalPrompts = 0;
+      let tapVerifiedCount = 0;
+      let tapMissedCount = 0;
+      let tapPromptActive = false;
+      let tapPromptShownAt = 0;
+      let tapRemainingSecs = 15;
+      let tapScheduleTimeout = null;
+      let tapCountdownInterval = null;
+
       let studentInfo = {
         name: '',
         email: ''
@@ -893,6 +992,15 @@
         const previewStudentBtn = document.getElementById('previewStudentBtn');
         const linkLengthBadge = document.getElementById('linkLengthBadge');
         const cameraModeSelect = document.getElementById('cameraModeSelect');
+        const tapVerifySelect = document.getElementById('tapVerifySelect');
+        const teacherEmailInput = document.getElementById('teacherEmailInput');
+        const webhookReadyBadge = document.getElementById('webhookReadyBadge');
+
+        if (!getActiveWebhookUrl()) {
+          webhookReadyBadge.textContent = 'Webhook URL Not Configured';
+          webhookReadyBadge.className =
+            'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200';
+        }
 
         setupForm.addEventListener('submit', function (e) {
           e.preventDefault();
@@ -903,6 +1011,8 @@
           const mins = parseInt(document.getElementById('durationInput').value, 10) || 45;
           const warn = parseInt(document.getElementById('maxWarningsInput').value, 10) || 3;
           const camRequired = cameraModeSelect.value !== '0';
+          const tapEnabled = tapVerifySelect.value !== '0';
+          const tEmail = teacherEmailInput.value.trim();
 
           const checked = inspectFormInput(rawForm);
           if (checked.error) {
@@ -918,6 +1028,8 @@
           if (mins !== 45) bundleObj.t = mins;
           if (warn !== 3) bundleObj.w = warn;
           if (!camRequired) bundleObj.m = 0;
+          if (!tapEnabled) bundleObj.v = 0;
+          if (tEmail) bundleObj.e = tEmail;
 
           let finalUrl = `${baseUrl}?f=${encodeURIComponent(checked.code)}`;
           if (Object.keys(bundleObj).length > 0) {
@@ -960,6 +1072,10 @@
         document.getElementById('floatingCamCard').classList.add('hidden');
         document.getElementById('shotCounterPill').classList.add('hidden');
         document.getElementById('snapshotSection').classList.add('hidden');
+      }
+
+      if (!quizConfig.tapVerifyEnabled) {
+        document.getElementById('tapVerifyCounterPill').classList.add('hidden');
       }
 
       const savedAttemptRaw = localStorage.getItem(STORAGE_KEY);
@@ -1067,7 +1183,7 @@
       }
 
       // =========================================================
-      // 7. WEBCAM SNAPSHOT ENGINE (START, EVERY 10 MINS, END)
+      // 7. WEBCAM SNAPSHOT ENGINE (START, 10 MINS, TAP-VERIFY, END)
       // =========================================================
       const activeVideo = document.getElementById('activeVideo');
       const captureCanvas = document.getElementById('captureCanvas');
@@ -1110,7 +1226,109 @@
       }
 
       // =========================================================
-      // 8. START QUIZ & PROCTORING MONITORS
+      // 8. RANDOM TAP-TO-VERIFY LIVENESS ENGINE (3–6 MIN INTERVALS)
+      // =========================================================
+      const tapVerifyToast = document.getElementById('tapVerifyToast');
+      const tapCountdownText = document.getElementById('tapCountdownText');
+      const confirmTapVerifyBtn = document.getElementById('confirmTapVerifyBtn');
+      const tapCheckSummaryText = document.getElementById('tapCheckSummaryText');
+
+      function playSoftChime(freq) {
+        try {
+          const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const oscillator = audioCtx.createOscillator();
+          const gainNode = audioCtx.createGain();
+          oscillator.type = 'sine';
+          oscillator.frequency.setValueAtTime(freq || 660, audioCtx.currentTime);
+          gainNode.gain.setValueAtTime(0.14, audioCtx.currentTime);
+          oscillator.connect(gainNode);
+          gainNode.connect(audioCtx.destination);
+          oscillator.start();
+          oscillator.stop(audioCtx.currentTime + 0.18);
+        } catch (_) {}
+      }
+
+      function updateTapSummaryUI() {
+        tapCheckSummaryText.textContent = `${tapVerifiedCount}/${tapTotalPrompts}`;
+      }
+
+      function scheduleNextTapVerify() {
+        if (!quizConfig.tapVerifyEnabled || !quizActive || quizEnded) return;
+        const randomDelayMs = (180 + Math.floor(Math.random() * 181)) * 1000;
+        tapScheduleTimeout = setTimeout(() => {
+          if (!quizActive || quizEnded) return;
+          triggerTapVerifyPrompt();
+        }, randomDelayMs);
+      }
+
+      function triggerTapVerifyPrompt() {
+        if (tapPromptActive || !quizActive || quizEnded) return;
+        tapPromptActive = true;
+        tapTotalPrompts++;
+        tapPromptShownAt = Date.now();
+        tapRemainingSecs = 15;
+        tapCountdownText.textContent = String(tapRemainingSecs);
+        updateTapSummaryUI();
+
+        tapVerifyToast.classList.remove('hidden');
+        playSoftChime(660);
+
+        tapCountdownInterval = setInterval(() => {
+          if (!quizActive || quizEnded) {
+            clearInterval(tapCountdownInterval);
+            return;
+          }
+          tapRemainingSecs--;
+          tapCountdownText.textContent = String(Math.max(0, tapRemainingSecs));
+          if (tapRemainingSecs <= 0) {
+            clearInterval(tapCountdownInterval);
+            tapPromptActive = false;
+            tapMissedCount++;
+            tapVerifyToast.classList.add('hidden');
+            updateTapSummaryUI();
+            captureSnapshot(`Tap #${tapTotalPrompts} (MISSED)`);
+            scheduleNextTapVerify();
+          }
+        }, 1000);
+      }
+
+      confirmTapVerifyBtn.addEventListener('click', function () {
+        if (!tapPromptActive) return;
+        clearInterval(tapCountdownInterval);
+        tapPromptActive = false;
+        tapVerifiedCount++;
+        const elapsedSec = Math.max(1, Math.round((Date.now() - tapPromptShownAt) / 1000));
+        tapVerifyToast.classList.add('hidden');
+        updateTapSummaryUI();
+        captureSnapshot(`Tap #${tapTotalPrompts} (${elapsedSec}s)`);
+        scheduleNextTapVerify();
+      });
+
+      // =========================================================
+      // 9. TEACHER STRIKE NOTIFICATION HELPER (CENTRAL WEBHOOK)
+      // =========================================================
+      function notifyTeacherOfStrike(strikeNum, reasonText) {
+        if (!quizConfig.alertWebhook) return;
+        try {
+          fetch(quizConfig.alertWebhook, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              teacherEmail: quizConfig.teacherEmail,
+              quizTitle: quizConfig.title,
+              studentName: studentInfo.name,
+              studentEmail: studentInfo.email,
+              strikes: `${strikeNum} / ${quizConfig.maxWarnings}`,
+              reason: reasonText,
+              timestamp: new Date().toLocaleString()
+            })
+          }).catch(() => {});
+        } catch (_) {}
+      }
+
+      // =========================================================
+      // 10. START QUIZ & PROCTORING MONITORS
       // =========================================================
       startQuizBtn.addEventListener('click', function () {
         if (startQuizBtn.disabled) return;
@@ -1161,6 +1379,10 @@
           }, 2500);
         }
 
+        if (quizConfig.tapVerifyEnabled) {
+          scheduleNextTapVerify();
+        }
+
         updateTimerUI();
         timerInterval = setInterval(() => {
           if (!quizActive || quizEnded) return;
@@ -1180,23 +1402,8 @@
       }
 
       // =========================================================
-      // 9. TAB-SWITCH & WINDOW BLUR DETECTION (IFRAME SAFE)
+      // 11. TAB-SWITCH & WINDOW BLUR DETECTION (IFRAME SAFE)
       // =========================================================
-      function playWarningBeep() {
-        try {
-          const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          const oscillator = audioCtx.createOscillator();
-          const gainNode = audioCtx.createGain();
-          oscillator.type = 'sine';
-          oscillator.frequency.setValueAtTime(880, audioCtx.currentTime);
-          gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
-          oscillator.connect(gainNode);
-          gainNode.connect(audioCtx.destination);
-          oscillator.start();
-          oscillator.stop(audioCtx.currentTime + 0.25);
-        } catch (_) {}
-      }
-
       function registerViolation(reasonText) {
         if (!quizActive || quizEnded) return;
         const now = Date.now();
@@ -1204,7 +1411,8 @@
         lastBlurTimestamp = now;
 
         warningsCount++;
-        playWarningBeep();
+        playSoftChime(880);
+        notifyTeacherOfStrike(warningsCount, reasonText);
 
         document.getElementById('strikeCounterText').textContent = `${warningsCount} / ${quizConfig.maxWarnings}`;
         document.getElementById('modalStrikeNum').textContent = String(warningsCount);
@@ -1256,10 +1464,10 @@
       });
 
       // =========================================================
-      // 10. FINALIZE SESSION, STOP CAMERA & GENERATE RECEIPT
+      // 12. FINALIZE SESSION, STOP CAMERA & GENERATE RECEIPT
       // =========================================================
       function computeVerificationHash(record) {
-        const raw = `${record.email}|${record.title}|${record.warnings}|${record.outcome}|${record.completedAt}`;
+        const raw = `${record.email}|${record.title}|${record.warnings}|${record.tapSummary}|${record.outcome}|${record.completedAt}`;
         let hash = 0;
         for (let i = 0; i < raw.length; i++) {
           hash = (hash << 5) - hash + raw.charCodeAt(i);
@@ -1276,6 +1484,9 @@
         clearInterval(timerInterval);
         clearInterval(snapshotInterval);
         clearInterval(cameraWatchInterval);
+        clearTimeout(tapScheduleTimeout);
+        clearInterval(tapCountdownInterval);
+        tapVerifyToast.classList.add('hidden');
 
         if (quizConfig.cameraRequired) {
           captureSnapshot(isTerminated ? 'Auto-End' : 'Finish');
@@ -1286,11 +1497,16 @@
         }
 
         const completedAt = new Date().toLocaleString();
+        const tapSummary = quizConfig.tapVerifyEnabled
+          ? `${tapVerifiedCount} Verified / ${tapMissedCount} Missed (${tapTotalPrompts} Total)`
+          : 'Disabled by Instructor';
+
         const record = {
           name: studentInfo.name,
           email: studentInfo.email,
           title: quizConfig.title,
           warnings: `${warningsCount} / ${quizConfig.maxWarnings}`,
+          tapSummary: tapSummary,
           outcome: outcomeText,
           isTerminated: isTerminated,
           completedAt: completedAt,
@@ -1337,6 +1553,7 @@
         document.getElementById('recStudentEmail').textContent = record.email;
         document.getElementById('recQuizTitle').textContent = record.title;
         document.getElementById('recWarnings').textContent = record.warnings;
+        document.getElementById('recTapChecks').textContent = record.tapSummary || 'N/A';
         document.getElementById('recOutcome').textContent = record.outcome;
         document.getElementById('recHash').textContent = record.hash;
 
@@ -1368,7 +1585,7 @@
       }
 
       // =========================================================
-      // 11. COMPILE RECEIPT + SNAPSHOTS INTO DOWNLOADABLE PNG
+      // 13. COMPILE RECEIPT + SNAPSHOTS INTO DOWNLOADABLE PNG
       // =========================================================
       function downloadReceiptAsPng(record) {
         const showPhotos = record.cameraRequired !== false;
@@ -1376,7 +1593,7 @@
         const cols = 3;
         const rows = showPhotos ? Math.max(1, Math.ceil(shots.length / cols)) : 0;
         const canvasW = 900;
-        const headerH = showPhotos ? 305 : 265;
+        const headerH = showPhotos ? 330 : 290;
         const thumbW = 270;
         const thumbH = 202;
         const gap = 20;
@@ -1404,21 +1621,22 @@
         ctx.font = 'bold 15px Inter, sans-serif';
         ctx.fillText(`Student: ${record.name} (${record.email})`, 30, 128);
         ctx.fillText(`Assessment: ${record.title}`, 30, 153);
-        ctx.fillText(`Tab Warnings: ${record.warnings}    |    Verification Hash: ${record.hash}`, 30, 178);
+        ctx.fillText(`Tab Warnings: ${record.warnings}    |    Tap Checks: ${record.tapSummary || 'N/A'}`, 30, 178);
+        ctx.fillText(`Verification Hash: ${record.hash}`, 30, 203);
 
         ctx.fillStyle = '#fef2f2';
-        ctx.fillRect(30, 194, canvasW - 60, 42);
+        ctx.fillRect(30, 219, canvasW - 60, 42);
         ctx.strokeStyle = '#fecaca';
         ctx.lineWidth = 1.5;
-        ctx.strokeRect(30, 194, canvasW - 60, 42);
+        ctx.strokeRect(30, 219, canvasW - 60, 42);
         ctx.fillStyle = '#991b1b';
         ctx.font = 'bold 12px Inter, sans-serif';
-        ctx.fillText('SUBMIT THIS RECEIPT TO GOOGLE CLASSROOM: No receipt submission = no score count & considered failed.', 42, 220);
+        ctx.fillText('SUBMIT THIS RECEIPT TO GOOGLE CLASSROOM: No receipt submission = no score count & considered failed.', 42, 245);
 
         if (!showPhotos) {
           ctx.fillStyle = '#475569';
           ctx.font = 'bold 12px Inter, sans-serif';
-          ctx.fillText('Camera Monitoring Mode: Disabled by Instructor (No Webcam Snapshots Captured)', 30, 265);
+          ctx.fillText('Camera Monitoring Mode: Disabled by Instructor (No Webcam Snapshots Captured)', 30, 290);
           drawPngFooter(ctx, canvasW, canvasH);
           triggerPngSave(outCanvas, record);
           return;
@@ -1426,7 +1644,7 @@
 
         ctx.fillStyle = '#475569';
         ctx.font = 'bold 13px Inter, sans-serif';
-        ctx.fillText(`CAPTURED WEBCAM CHECKPOINTS (${shots.length} TOTAL):`, 30, 272);
+        ctx.fillText(`CAPTURED WEBCAM CHECKPOINTS (${shots.length} TOTAL):`, 30, 297);
 
         if (shots.length === 0) {
           drawPngFooter(ctx, canvasW, canvasH);
