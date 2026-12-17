@@ -332,13 +332,13 @@
               <li class="flex items-start gap-2">
                 <span class="text-blue-600 font-bold">2.</span>
                 <span>
-                  <strong>Log In to Your PMMS Account in the Browser First:</strong> Sign into your <strong>@pmms.edu.ph</strong> account in this browser (and on Google/Gmail) before starting. If the form asks for access or shows a 400 error when opened, the timer and strikes stay paused until you log in and confirm you see the quiz.
+                  <strong>Log In to Your PMMS Account in the Browser First:</strong> Sign into your <strong>@pmms.edu.ph</strong> account in this browser (and on Google/Gmail) before starting. You will get at least <strong>10 seconds</strong> to inspect the loaded form before the start prompt appears.
                 </span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-blue-600 font-bold">3.</span>
                 <span>
-                  <strong>Submit Your Receipt to Google Classroom:</strong> After submitting your Google Form, tap <strong>I Submitted Form &rarr; Finish</strong> to open the blurred finish screen with <strong>I HAVE SUBMITTED &rarr; FINISH</strong> (timer and strikes pause while finishing), generate your <strong>Proctoring Verification Receipt</strong>, and submit it to <strong>Google Classroom</strong>. <strong>No submission of the receipt means no counting of scores and is considered failed.</strong>
+                  <strong>Submit Your Receipt to Google Classroom:</strong> Right after submitting your Google Form, tap <strong>I Submitted Form &rarr; Finish</strong> to open the full-screen finish prompt (timer and strikes pause while finishing), generate your <strong>Proctoring Verification Receipt</strong>, and submit it to <strong>Google Classroom</strong>. <strong>No submission of the receipt means no counting of scores and is considered failed.</strong>
                 </span>
               </li>
               <li id="gateCameraRuleItem" class="flex items-start gap-2">
@@ -596,7 +596,7 @@
               Fullscreen
             </button>
 
-            <!-- Trigger Centered Blur Post-Submission Overlay Button -->
+            <!-- End-of-Form Submit & Finish Button -->
             <button
               type="button"
               id="openSubmitOverlayBtn"
@@ -643,7 +643,7 @@
         </button>
       </div>
 
-      <!-- Embedded Google Form Container + Centered Blur Overlays -->
+      <!-- Embedded Google Form Container (10s Unobstructed Inspection Before Start Prompt) -->
       <div id="formStageWrapper" class="flex-1 relative bg-slate-100 overflow-hidden">
         <iframe
           id="googleFormFrame"
@@ -652,95 +652,26 @@
           allow="camera; microphone; fullscreen"
         >Loading Google Form...</iframe>
 
-        <!-- Centered Blur Overlay #1: Pre-Start Form Load & @pmms.edu.ph Login Check (Timer & Strikes PAUSED) -->
+        <!-- Non-Blocking 10-Second Inspection Banner (Bottom-Left) -->
         <div
-          id="preStartBlurOverlay"
-          class="hidden absolute inset-0 z-30 bg-slate-950/65 backdrop-blur-md flex items-center justify-center p-4"
+          id="inspectCountdownPill"
+          class="hidden fixed bottom-4 left-4 z-30 bg-slate-900/95 text-white border border-amber-400/70 rounded-xl px-3.5 py-2.5 shadow-lg flex items-center gap-3 text-xs"
         >
-          <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-2 border-amber-500 text-center space-y-5">
-            <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full">
-              <span>Timer &amp; Strikes Paused</span>
+          <div>
+            <div class="font-bold text-amber-300">
+              Checking Form Load (<span id="inspectSecondsLeft">10</span>s)
             </div>
-
-            <div class="space-y-1.5">
-              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">
-                Confirm Form Load &amp; @pmms.edu.ph Login
-              </h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Make sure the Google Form loads with your <strong>@pmms.edu.ph</strong> account before starting the clock. If it shows &ldquo;Need access&rdquo; or a 400 error, sign in on your browser first—no time or strikes are counted yet.
-              </p>
-            </div>
-
-            <div class="flex flex-col gap-2.5">
-              <button
-                type="button"
-                id="confirmFormLoadedStartBtn"
-                class="w-full py-3.5 px-5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm sm:text-base font-extrabold rounded-2xl shadow-lg ring-4 ring-emerald-200 transition cursor-pointer"
-              >
-                I See the Quiz &rarr; Start Timer &amp; Proctoring
-              </button>
-
-              <button
-                type="button"
-                id="showLoginHelpBtn"
-                class="w-full py-2.5 px-4 bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 text-xs font-bold rounded-xl transition cursor-pointer"
-              >
-                Form Says "Need Access" / 400 Error
-              </button>
-
-              <button
-                type="button"
-                id="preStartOpenFinishBtn"
-                class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold rounded-xl transition cursor-pointer"
-              >
-                I Submitted Form &rarr; Finish
-              </button>
+            <div class="text-[11px] text-slate-300">
+              Timer &amp; strikes paused. Start prompt appears after 10s.
             </div>
           </div>
-        </div>
-
-        <!-- Centered Blur Overlay #2: Post-Submission Finish Screen (Timer & Strikes PAUSED) -->
-        <div
-          id="postSubmitBlurOverlay"
-          class="hidden absolute inset-0 z-30 bg-slate-950/65 backdrop-blur-md flex items-center justify-center p-4"
-        >
-          <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-2 border-emerald-500 text-center space-y-5">
-            <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto font-extrabold text-2xl">
-              &#10003;
-            </div>
-
-            <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full">
-              <span>Timer &amp; Strikes Paused While Finishing</span>
-            </div>
-
-            <div class="space-y-1.5">
-              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-0.5 rounded-full">
-                Post-Submission Check
-              </span>
-              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">
-                Your response has been recorded
-              </h3>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Now that you have submitted your Google Form, tap the large button below to finish proctoring and generate your <strong>Proctoring Verification Receipt</strong> for <strong>Google Classroom</strong>.
-              </p>
-            </div>
-
-            <button
-              type="button"
-              id="centerFinishQuizBtn"
-              class="w-full py-4 px-6 bg-emerald-600 hover:bg-emerald-700 text-white text-base font-extrabold rounded-2xl shadow-lg ring-4 ring-emerald-200 transition cursor-pointer"
-            >
-              I HAVE SUBMITTED &rarr; FINISH
-            </button>
-
-            <button
-              type="button"
-              id="backToFormBtn"
-              class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline cursor-pointer"
-            >
-              Not submitted yet? Return to form
-            </button>
-          </div>
+          <button
+            type="button"
+            id="earlyAccessHelpBtn"
+            class="px-2.5 py-1.5 bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold rounded-lg transition cursor-pointer whitespace-nowrap"
+          >
+            Access / 400 Error?
+          </button>
         </div>
 
         <!-- Floating Live Camera Monitor -->
@@ -870,6 +801,78 @@
     </section>
 
   </main>
+
+  <!-- Post-10s Start Confirmation Modal (Shown After 10s Form Load Inspection) -->
+  <div id="startPromptModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-amber-500 text-center space-y-5">
+      <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full">
+        <span>Timer &amp; Strikes Paused</span>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-2xl font-extrabold text-slate-900 leading-tight">
+          Confirm Form Load &amp; @pmms.edu.ph Login
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Make sure the Google Form loaded with your <strong>@pmms.edu.ph</strong> account before starting the clock. If it shows &ldquo;Need access&rdquo; or a 400 error, sign in on your browser first—no time or strikes are counted yet.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <button
+          type="button"
+          id="confirmFormLoadedStartBtn"
+          class="w-full py-3.5 px-5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm sm:text-base font-extrabold rounded-2xl shadow-lg ring-4 ring-emerald-200 transition cursor-pointer"
+        >
+          I See the Quiz &rarr; Start Timer &amp; Proctoring
+        </button>
+
+        <button
+          type="button"
+          id="showLoginHelpBtn"
+          class="w-full py-2.5 px-4 bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 text-xs font-bold rounded-xl transition cursor-pointer"
+        >
+          Form Says "Need Access" / 400 Error
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen End-of-Form Finish Pop-Up ("I Submitted Form -> Finish") -->
+  <div id="postSubmitModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-emerald-500 text-center space-y-5">
+      <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full">
+        <span>Timer &amp; Strikes Paused</span>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-2xl font-extrabold text-slate-900 leading-tight">
+          Finish Quiz &amp; Generate Receipt
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Once you have submitted your Google Form, tap below to finish proctoring and generate your <strong>Proctoring Verification Receipt</strong> for <strong>Google Classroom</strong>.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <button
+          type="button"
+          id="centerFinishQuizBtn"
+          class="w-full py-3.5 px-5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm sm:text-base font-extrabold rounded-2xl shadow-lg ring-4 ring-emerald-200 transition cursor-pointer"
+        >
+          I Submitted Form &rarr; Finish
+        </button>
+
+        <button
+          type="button"
+          id="backToFormBtn"
+          class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-bold rounded-xl transition cursor-pointer"
+        >
+          Not Submitted Yet &mdash; Return to Form
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Personalized iPhone / iPad / In-App Browser Warning Modal -->
   <div id="deviceWarningModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
@@ -1188,8 +1191,14 @@
       let pendingVisibilityTimer = null;
       let elapsedMinutes = 0;
       let formTestedBeforeStart = false;
-      let pausedForPreStart = false;
+
+      // 10s Inspection Window State Before Start Prompt Appears
+      const INITIAL_INSPECTION_SECS = 10;
+      let inInitialInspection = false;
+      let inspectCountdownTimer = null;
+      let awaitingStartConfirmation = false;
       let pausedForPostSubmit = false;
+      let iframeLoadCount = 0;
 
       // 2-Second Grace Period for Incoming Call Banners / Transient Popups
       const CALL_GRACE_MS = 2000;
@@ -1629,7 +1638,7 @@
         const mh = motionCanvas.height;
 
         motionWatchInterval = setInterval(() => {
-          if (!quizActive || quizEnded || isQuizPausedByOverlay()) return;
+          if (!quizActive || quizEnded || isQuizPaused()) return;
           const videoEl = activeVideo.srcObject ? activeVideo : gateVideo;
           if (!videoEl || videoEl.readyState < 2) return;
 
@@ -1664,7 +1673,7 @@
         const buffer = new Uint8Array(analyserNode.frequencyBinCount);
 
         micWatchInterval = setInterval(() => {
-          if (!quizActive || quizEnded || isQuizPausedByOverlay() || !analyserNode) return;
+          if (!quizActive || quizEnded || isQuizPaused() || !analyserNode) return;
           analyserNode.getByteTimeDomainData(buffer);
 
           let peak = 0;
@@ -1714,13 +1723,13 @@
         if (!quizConfig.tapVerifyEnabled || !quizActive || quizEnded) return;
         const randomDelayMs = (180 + Math.floor(Math.random() * 181)) * 1000;
         tapScheduleTimeout = setTimeout(() => {
-          if (!quizActive || quizEnded || isQuizPausedByOverlay()) return;
+          if (!quizActive || quizEnded || isQuizPaused()) return;
           triggerTapVerifyPrompt();
         }, randomDelayMs);
       }
 
       function triggerTapVerifyPrompt() {
-        if (tapPromptActive || !quizActive || quizEnded || isQuizPausedByOverlay()) return;
+        if (tapPromptActive || !quizActive || quizEnded || isQuizPaused()) return;
         tapPromptActive = true;
         tapTotalPrompts++;
         tapPromptShownAt = Date.now();
@@ -1791,19 +1800,22 @@
       }
 
       // =========================================================
-      // 10. FULLSCREEN HELPER & PAUSED OVERLAY MONITORS
+      // 10. 10s FORM INSPECTION, START PROMPT & FULL-SCREEN END POP-UP
       // =========================================================
-      const preStartBlurOverlay = document.getElementById('preStartBlurOverlay');
-      const postSubmitBlurOverlay = document.getElementById('postSubmitBlurOverlay');
+      const inspectCountdownPill = document.getElementById('inspectCountdownPill');
+      const inspectSecondsLeft = document.getElementById('inspectSecondsLeft');
+      const earlyAccessHelpBtn = document.getElementById('earlyAccessHelpBtn');
+      const startPromptModal = document.getElementById('startPromptModal');
+      const postSubmitModal = document.getElementById('postSubmitModal');
       const pmmsLoginHelpModal = document.getElementById('pmmsLoginHelpModal');
       const showLoginHelpBtn = document.getElementById('showLoginHelpBtn');
       const confirmFormLoadedStartBtn = document.getElementById('confirmFormLoadedStartBtn');
-      const preStartOpenFinishBtn = document.getElementById('preStartOpenFinishBtn');
       const reloadFormAfterLoginBtn = document.getElementById('reloadFormAfterLoginBtn');
       const closeLoginHelpModalBtn = document.getElementById('closeLoginHelpModalBtn');
+      const googleFormFrame = document.getElementById('googleFormFrame');
 
-      function isQuizPausedByOverlay() {
-        return pausedForPreStart || pausedForPostSubmit;
+      function isQuizPaused() {
+        return inInitialInspection || awaitingStartConfirmation || pausedForPostSubmit;
       }
 
       function pauseActiveQuizMonitors() {
@@ -1813,11 +1825,11 @@
       }
 
       function resumeActiveQuizMonitors() {
-        if (!quizActive || quizEnded || isQuizPausedByOverlay()) return;
+        if (!quizActive || quizEnded || isQuizPaused()) return;
         clearInterval(timerInterval);
         updateTimerUI();
         timerInterval = setInterval(() => {
-          if (!quizActive || quizEnded || isQuizPausedByOverlay()) return;
+          if (!quizActive || quizEnded || isQuizPaused()) return;
           remainingSeconds--;
           updateTimerUI();
           if (remainingSeconds <= 0) {
@@ -1837,12 +1849,44 @@
         requestQuizFullscreen();
       });
 
+      function beginTenSecondFormInspection() {
+        clearInterval(inspectCountdownTimer);
+        inInitialInspection = true;
+        awaitingStartConfirmation = false;
+        pausedForPostSubmit = false;
+        startPromptModal.classList.add('hidden');
+        postSubmitModal.classList.add('hidden');
+
+        let secsLeft = INITIAL_INSPECTION_SECS;
+        inspectSecondsLeft.textContent = String(secsLeft);
+        inspectCountdownPill.classList.remove('hidden');
+
+        inspectCountdownTimer = setInterval(() => {
+          if (quizEnded || !inInitialInspection) {
+            clearInterval(inspectCountdownTimer);
+            return;
+          }
+          secsLeft--;
+          inspectSecondsLeft.textContent = String(Math.max(0, secsLeft));
+          if (secsLeft <= 0) {
+            clearInterval(inspectCountdownTimer);
+            inInitialInspection = false;
+            awaitingStartConfirmation = true;
+            inspectCountdownPill.classList.add('hidden');
+            startPromptModal.classList.remove('hidden');
+          }
+        }, 1000);
+      }
+
       function activateProctoringAndTimer() {
         if (quizEnded) return;
-        pausedForPreStart = false;
+        clearInterval(inspectCountdownTimer);
+        inInitialInspection = false;
+        awaitingStartConfirmation = false;
         pausedForPostSubmit = false;
-        preStartBlurOverlay.classList.add('hidden');
-        postSubmitBlurOverlay.classList.add('hidden');
+        inspectCountdownPill.classList.add('hidden');
+        startPromptModal.classList.add('hidden');
+        postSubmitModal.classList.add('hidden');
         quizActive = true;
         requestQuizFullscreen();
 
@@ -1850,7 +1894,7 @@
           setTimeout(() => captureSnapshot('Start (0m)'), 800);
 
           snapshotInterval = setInterval(() => {
-            if (!quizActive || quizEnded || isQuizPausedByOverlay()) return;
+            if (!quizActive || quizEnded || isQuizPaused()) return;
             elapsedMinutes += 10;
             captureSnapshot(`${elapsedMinutes}m Mark`);
           }, 10 * 60 * 1000);
@@ -1883,13 +1927,21 @@
         resumeActiveQuizMonitors();
       }
 
-      function openPostSubmitFinishOverlay() {
-        pausedForPreStart = false;
-        preStartBlurOverlay.classList.add('hidden');
+      function openPostSubmitFinishPopup() {
+        if (quizEnded) return;
+        clearInterval(inspectCountdownTimer);
+        inInitialInspection = false;
+        awaitingStartConfirmation = false;
         pausedForPostSubmit = true;
+        inspectCountdownPill.classList.add('hidden');
+        startPromptModal.classList.add('hidden');
         pauseActiveQuizMonitors();
-        postSubmitBlurOverlay.classList.remove('hidden');
+        postSubmitModal.classList.remove('hidden');
       }
+
+      earlyAccessHelpBtn.addEventListener('click', () => {
+        pmmsLoginHelpModal.classList.remove('hidden');
+      });
 
       showLoginHelpBtn.addEventListener('click', () => {
         pmmsLoginHelpModal.classList.remove('hidden');
@@ -1900,16 +1952,27 @@
       });
 
       reloadFormAfterLoginBtn.addEventListener('click', () => {
-        const frame = document.getElementById('googleFormFrame');
-        frame.src = 'about:blank';
+        iframeLoadCount = 0;
+        googleFormFrame.src = 'about:blank';
         setTimeout(() => {
-          frame.src = quizConfig.formUrl;
+          googleFormFrame.src = quizConfig.formUrl;
         }, 200);
         pmmsLoginHelpModal.classList.add('hidden');
+        beginTenSecondFormInspection();
+      });
+
+      googleFormFrame.addEventListener('load', function () {
+        if (!quizActive || quizEnded || pausedForPostSubmit) return;
+        const currentSrc = googleFormFrame.getAttribute('src') || '';
+        if (!currentSrc || currentSrc === 'about:blank') return;
+        iframeLoadCount++;
+        // Google Forms reloads/navigates the iframe upon final form submission
+        if (iframeLoadCount >= 2) {
+          openPostSubmitFinishPopup();
+        }
       });
 
       confirmFormLoadedStartBtn.addEventListener('click', activateProctoringAndTimer);
-      preStartOpenFinishBtn.addEventListener('click', openPostSubmitFinishOverlay);
 
       startQuizBtn.addEventListener('click', function () {
         if (startQuizBtn.disabled) return;
@@ -1933,13 +1996,11 @@
         if (quizConfig.cameraRequired && mediaStream) {
           activeVideo.srcObject = mediaStream;
         }
-        document.getElementById('googleFormFrame').src = quizConfig.formUrl;
+        iframeLoadCount = 0;
+        googleFormFrame.src = quizConfig.formUrl;
 
-        // Timer & strikes stay PAUSED behind the centered blurred overlay until confirmed
-        pausedForPreStart = true;
-        pausedForPostSubmit = false;
-        pauseActiveQuizMonitors();
-        preStartBlurOverlay.classList.remove('hidden');
+        // Give at least 10 seconds to inspect the form before showing the start prompt
+        beginTenSecondFormInspection();
       });
 
       function updateTimerUI() {
@@ -1953,7 +2014,7 @@
       // 11. TAB-SWITCH & WINDOW BLUR DETECTION (2s CALL GRACE)
       // =========================================================
       function registerViolation(reasonText) {
-        if (!quizActive || quizEnded || isQuizPausedByOverlay()) return;
+        if (!quizActive || quizEnded || isQuizPaused()) return;
         const now = Date.now();
         if (now - lastViolationTimestamp < 2500) return;
         lastViolationTimestamp = now;
@@ -1975,11 +2036,11 @@
       }
 
       document.addEventListener('visibilitychange', function () {
-        if (!quizActive || quizEnded || isQuizPausedByOverlay()) return;
+        if (!quizActive || quizEnded || isQuizPaused()) return;
         if (document.hidden) {
           clearTimeout(pendingVisibilityTimer);
           pendingVisibilityTimer = setTimeout(() => {
-            if (document.hidden && quizActive && !quizEnded && !isQuizPausedByOverlay()) {
+            if (document.hidden && quizActive && !quizEnded && !isQuizPaused()) {
               registerViolation('You switched to another browser tab, answered a call, or minimized the window for over 2 seconds.');
             }
           }, CALL_GRACE_MS);
@@ -1989,10 +2050,10 @@
       });
 
       window.addEventListener('blur', function () {
-        if (!quizActive || quizEnded || isQuizPausedByOverlay()) return;
+        if (!quizActive || quizEnded || isQuizPaused()) return;
         clearTimeout(pendingBlurTimer);
         pendingBlurTimer = setTimeout(() => {
-          if (!quizActive || quizEnded || isQuizPausedByOverlay()) return;
+          if (!quizActive || quizEnded || isQuizPaused()) return;
           if (document.activeElement && document.activeElement.tagName === 'IFRAME') {
             return;
           }
@@ -2012,11 +2073,11 @@
         requestQuizFullscreen();
       });
 
-      // Open Centered Blur Post-Submission Overlay Over Form
-      document.getElementById('openSubmitOverlayBtn').addEventListener('click', openPostSubmitFinishOverlay);
+      // Open Full-Screen End-of-Form Pop-Up ("I Submitted Form -> Finish")
+      document.getElementById('openSubmitOverlayBtn').addEventListener('click', openPostSubmitFinishPopup);
 
       document.getElementById('backToFormBtn').addEventListener('click', function () {
-        postSubmitBlurOverlay.classList.add('hidden');
+        postSubmitModal.classList.add('hidden');
         if (pausedForPostSubmit && quizActive && !quizEnded) {
           pausedForPostSubmit = false;
           resumeActiveQuizMonitors();
@@ -2026,8 +2087,9 @@
 
       document.getElementById('centerFinishQuizBtn').addEventListener('click', function () {
         pausedForPostSubmit = false;
-        pausedForPreStart = false;
-        postSubmitBlurOverlay.classList.add('hidden');
+        inInitialInspection = false;
+        awaitingStartConfirmation = false;
+        postSubmitModal.classList.add('hidden');
         finalizeQuiz('Completed & Submitted (Submit Receipt to GClassroom)', false);
       });
 
@@ -2048,9 +2110,11 @@
         if (quizEnded) return;
         quizEnded = true;
         quizActive = false;
-        pausedForPreStart = false;
+        inInitialInspection = false;
+        awaitingStartConfirmation = false;
         pausedForPostSubmit = false;
 
+        clearInterval(inspectCountdownTimer);
         clearInterval(timerInterval);
         clearInterval(snapshotInterval);
         clearInterval(cameraWatchInterval);
@@ -2060,6 +2124,7 @@
         clearInterval(tapCountdownInterval);
         clearTimeout(pendingBlurTimer);
         clearTimeout(pendingVisibilityTimer);
+        inspectCountdownPill.classList.add('hidden');
         tapVerifyToast.classList.add('hidden');
 
         if (document.fullscreenElement && document.exitFullscreen) {
@@ -2112,8 +2177,8 @@
           } catch (__) {}
         }
 
-        preStartBlurOverlay.classList.add('hidden');
-        postSubmitBlurOverlay.classList.add('hidden');
+        startPromptModal.classList.add('hidden');
+        postSubmitModal.classList.add('hidden');
         document.getElementById('warningModal').classList.add('hidden');
         activeQuizView.classList.add('hidden');
         renderReceiptScreen(record);
